@@ -36,37 +36,9 @@ public:
 	}
 	void Print()
 	{
-		cout << "Name:\t" << Name << "Surname:\t" << Surname << "Otchestvo:\t" << Otchestvo << "Salary:\t" << Salary << "Yearday:\t" << Yearday << "Nadbavka\t" << Nadbavka << "Nalog:\t" << Nalog << "Otrabotan:\t" << Otrabotan << "Workdays:\t" << Workdays << "Workdaysmth\t" << Workdaysmth << "Nach:\t" << Nach << "Yder\t" << Yder << endl;
+		cout << "Name:" << Name << "Surname:\t" << Surname << "Otchestvo:\t" << Otchestvo << "Salary:\t" << Salary << "\nYearday:\t" << Yearday << "\nNadbavka:\t" << Nadbavka << "\nNalog:\t" << Nalog << "\nOtrabotan:\t" << Otrabotan << "\nWorkdays:\t" << Workdays << "\nWorkdaysmth\t" << Workdaysmth << "\nNach:\t" << Nach << "\nYder:\t" << Yder << endl;
 	}
-
-	string GetName()
-	{
-		return Name;
-	}
-	string SetName(string n)
-	{
-		Name = n;
-	}
-
-
-	string GetSurname()
-	{
-		return Surname;
-	}
-	string SetSurname(string s)
-	{
-		Surname = s;
-	}
-
-
-	string GetOtchestvo()
-	{
-		return Otchestvo;
-	}
-	string SetOtchestvo(string o)
-	{
-		Otchestvo = o;
-	}
+	
 
 
 	int GetSalary()
@@ -162,11 +134,48 @@ public:
 	{
 		Yder = yd;
 	}
+
+	int CalculateStazh(int currentYear) 
+	{
+		return currentYear - Yearday;
+	}
+
+	double CalculateNach() {
+		Nach = (Salary / Workdaysmth) * Otrabotan + Nadbavka;
+		return Nach;
+	}
+
+
+	double CalculateYder() {
+		double pensionDeduction = Nach * 0.01;
+		double incomeTax = (Nach - pensionDeduction) * 0.13;
+		Yder = pensionDeduction + incomeTax;
+		return Yder;
+	}
+
+
+	double CalculatePayment() {
+		return Nach - Yder;
+	}
+
+	void Calculate(int currentYear) {
+		CalculateNach();
+		CalculateYder();
+	}
+
+
+
 };
 
 
 
 int main()
 {
+	setlocale(LC_ALL, "ru");
+		Payment employee("\tИван\n", "Иванов\n", "Иванович\n", 30000,2020,5000,0,20,22,22,0,0);     
 
+		employee.Calculate(2025);
+		employee.Print();
+
+		cout << "Сумма к выдаче: " << employee.CalculatePayment() << endl;
 }
